@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <RootNamespace>Haukcode.Rdm</RootNamespace>
     <PackageId>Haukcode.ArtNet.Rdm</PackageId>
     <Authors>Hakan Lindestaf</Authors>
@@ -16,5 +17,9 @@
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../Rdm/**/*.cs" Exclude="../Rdm/**/bin/**;../Rdm/**/obj/**" />
+  </ItemGroup>
 
 </Project>

@@ -50,18 +50,18 @@ jobs:
       with:
         dotnet-version: '6.0.x'
     - name: Install dependencies
-      run: dotnet restore
+      run: dotnet restore Standalone~/ArtNet.csproj
       env:
         DOTNET_CLI_TELEMETRY_OPTOUT: 1
     - name: Build
-      run: dotnet build --configuration Release --no-restore /p:Version="${PACKAGE_VERSION}"
+      run: dotnet build Standalone~/ArtNet.csproj --configuration Release --no-restore /p:Version="${PACKAGE_VERSION}"
     - name: Test
-      run: dotnet test --no-restore --verbosity normal
+      run: dotnet test Standalone~/ArtNet.csproj --no-restore --verbosity normal
       if: false
 
     ## Publish and Tag
     - name: Publish NuGet
-      run: dotnet nuget push ArtNet/bin/Release/*.nupkg --skip-duplicate --source https://api.nuget.org/v3/index.json --api-key ${{ secrets.NUGET_KEY }}
+      run: dotnet nuget push .artifacts/bin/ArtNet/Release/*.nupkg --skip-duplicate --source https://api.nuget.org/v3/index.json --api-key ${{ secrets.NUGET_KEY }}
     - name: Tag
       run: |
         git tag "v${PACKAGE_VERSION}"

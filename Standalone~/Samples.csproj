@@ -3,11 +3,13 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net6.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <RootNamespace>Haukcode.Samples</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ArtNet\ArtNet.csproj" />
+    <Compile Include="../Samples/**/*.cs" Exclude="../Samples/**/bin/**;../Samples/**/obj/**" />
+    <ProjectReference Include="ArtNet.csproj" />
   </ItemGroup>
 
 </Project>
